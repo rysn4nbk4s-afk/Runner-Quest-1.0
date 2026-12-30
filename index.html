@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101812">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Runner Quest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>RUNNER QUEST</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#29372d;--muted:#9aab9e;--text:#f2f7f3;--green:#a3f36b;--green2:#5fc64c;--gold:#ffd36b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203526 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:760px;margin:auto;padding:20px 16px 42px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.brand{font-weight:950;letter-spacing:1.6px;font-size:20px}.brand span{color:var(--green)}.pill{font-size:11px;color:var(--green);border:1px solid #456b3a;border-radius:99px;padding:5px 9px;letter-spacing:.8px}
+.hero,.panel{background:linear-gradient(145deg,#17231b,#111913);border:1px solid var(--line);border-radius:22px;padding:19px;margin-bottom:14px;box-shadow:0 12px 30px #0003}.hero{position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #a3f36b18;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 22px #a3f36b09,0 0 0 46px #a3f36b06}
+.eyebrow{font-size:11px;color:var(--muted);letter-spacing:1.7px;font-weight:800}.level{font-size:42px;font-weight:950;line-height:1.1;margin:7px 0 3px}.rank{color:var(--green);font-weight:750}.xp-line{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:17px 0 7px}.bar{height:9px;background:#2a382d;border-radius:99px;overflow:hidden}.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;width:0;transition:width .25s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:17px}.stat{background:#ffffff08;border:1px solid #ffffff0b;border-radius:14px;padding:11px}.stat b{display:block;font-size:22px}.stat small{color:var(--muted);font-size:11px}
+h2{font-size:17px;margin:0 0 14px;letter-spacing:.2px}.section-title{display:flex;justify-content:space-between;align-items:center}.section-title small{color:var(--muted);font-size:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;color:var(--muted);font-weight:700}input,select,textarea{width:100%;border:1px solid var(--line);background:#0d150f;color:var(--text);border-radius:12px;padding:13px;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid #83d75c66;border-color:var(--green2)}button{border:0;border-radius:13px;padding:13px 15px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#14200f}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{color:var(--red);background:#ff777711;border:1px solid #ff777733}.fullbtn{grid-column:1/-1}.hint{font-size:11px;color:var(--muted);margin:10px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.achievement{background:#101811;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:88px}.achievement.done{border-color:#5b8d45;background:#172619}.achievement .ico{font-size:21px}.achievement b{display:block;font-size:13px;margin:3px 0}.achievement small{color:var(--muted);font-size:11px}.achievement .state{float:right;color:var(--green);font-size:10px;font-weight:800}
+.run{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.run:last-child{border:0;padding-bottom:0}.run strong{font-size:15px}.run small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.run-right{text-align:right;white-space:nowrap}.run-right b{color:var(--green);font-size:13px}.delete{background:none;color:var(--muted);padding:4px 7px;font-size:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1;min-width:125px;font-size:12px}.empty{color:var(--muted);text-align:center;padding:18px 5px;font-size:13px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--green);color:#12200e;padding:12px 17px;border-radius:99px;font-weight:850;font-size:13px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #0008;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{text-align:center;color:#718276;font-size:10px;padding:8px}
+@media(min-width:620px){main{padding-top:32px}.hero,.panel{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">BĚŽECKÉ RPG · 1.0</div></div>
+ <section class="hero">
+  <div class="eyebrow">TVŮJ BĚŽECKÝ PROFIL</div>
+  <div class="level" id="level">LEVEL 1</div><div class="rank" id="rank">Nováček na startu</div>
+  <div class="xp-line"><span id="xp-total">0 XP celkem</span><span id="xp-next">0 / 100 XP</span></div>
+  <div class="bar"><i id="xp-bar"></i></div>
+  <div class="stats">
+   <div class="stat"><b id="total-km">0</b><small>UBĚHNUTO KM</small></div>
+   <div class="stat"><b id="run-count">0</b><small>BĚHŮ</small></div>
+   <div class="stat"><b id="unlocked-count">0/8</b><small>ODZNAKŮ</small></div>
+  </div>
+ </section>
+ <section class="panel">
+  <h2>＋ Zapsat nový běh</h2>
+  <form id="run-form">
+   <div class="field"><label for="date">DATUM</label><input id="date" type="date" required></div>
+   <div class="field"><label for="km">VZDÁLENOST (KM)</label><input id="km" type="number" min="0.1" max="200" step="0.01" placeholder="5.00" required inputmode="decimal"></div>
+   <div class="field"><label for="pace">TEMPO (MIN/KM)</label><input id="pace" type="text" inputmode="numeric" placeholder="6:00" pattern="[0-9]{1,2}:[0-5][0-9]" required></div>
+   <div class="field"><label for="feeling">POCIT Z BĚHU</label><select id="feeling"><option>🔥 Skvěle</option><option selected>🙂 Dobře</option><option>😐 Průměrně</option><option>🥵 Těžce</option><option>💪 Náročně, ale zvládl jsem to</option></select></div>
+   <div class="field full"><button class="primary fullbtn" type="submit">ULOŽIT BĚH A ZÍSKAT XP</button></div>
+  </form>
+  <p class="hint">Odměna: 10 XP za každý kilometr + 20 XP za dokončený běh + 10 XP za první běh v týdnu.</p>
+ </section>
+ <section class="panel">
+  <div class="section-title"><h2>🏆 Achievementy</h2><small id="ach-progress">0 / 8 splněno</small></div>
+  <div class="grid" id="achievements"></div>
+ </section>
+ <section class="panel">
+  <div class="section-title"><h2>📜 Historie běhů</h2><small id="history-count">0 záznamů</small></div>
+  <div id="history" class="empty">Zatím žádné běhy. První kilometr čeká!</div>
+ </section>
+ <section class="panel">
+  <h2>💾 Tvoje data</h2>
+  <div class="tools">
+   <button class="secondary" id="export">Exportovat zálohu</button>
+   <button class="secondary" id="import">Obnovit ze zálohy</button>
+   <button class="danger" id="reset">Smazat všechna data</button>
+  </div>
+  <input id="file" type="file" accept="application/json,.json" hidden>
+  <p class="hint">Záznamy se ukládají do tohoto zařízení. Jednou za čas si stáhni zálohu JSON. Data se automaticky nesynchronizují mezi zařízeními.</p>
+ </section>
+ <footer>RUNNER QUEST · Tvoje tempo, tvoje cesta.</footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='runnerQuestDataV1';
+const $=id=>document.getElementById(id);
+const achievements=[
+ {id:'first',icon:'👟',name:'První krok',desc:'Dokonči první běh.',test:(r,km)=>r.length>=1},
+ {id:'five',icon:'🌱',name:'Pětka',desc:'Uběhni celkem 5 km.',test:(r,km)=>km>=5},
+ {id:'ten',icon:'🏃',name:'Desítka',desc:'Uběhni celkem 10 km.',test:(r,km)=>km>=10},
+ {id:'fifty',icon:'🥉',name:'Běžec',desc:'Uběhni celkem 50 km.',test:(r,km)=>km>=50},
+ {id:'hundred',icon:'🥈',name:'Stovka',desc:'Uběhni celkem 100 km.',test:(r,km)=>km>=100},
+ {id:'250',icon:'🥇',name:'Vytrvalec',desc:'Uběhni celkem 250 km.',test:(r,km)=>km>=250},
+ {id:'500',icon:'👑',name:'Legenda',desc:'Uběhni celkem 500 km.',test:(r,km)=>km>=500},
+ {id:'regular',icon:'🔥',name:'Pravidelnost',desc:'Tři běhy během jednoho týdne.',test:(r,km)=>Object.values(weekCounts(r)).some(n=>n>=3)}
+];
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{"runs":[]}');return Array.isArray(x.runs)?x:{runs:[]}}catch{return {runs:[]}}}
+let data=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('Uložení se nezdařilo – exportuj zálohu.');return false}}
+function weekKey(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function weekCounts(runs){return runs.reduce((a,r)=>(a[weekKey(r.date)]=(a[weekKey(r.date)]||0)+1,a),{})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rank(l){if(l>=91)return'Běžecká legenda';if(l>=71)return'Mistr vytrvalosti';if(l>=51)return'Elitní běžec';if(l>=31)return'Zkušený běžec';if(l>=16)return'Trénovaný běžec';if(l>=6)return'Pravidelný běžec';return'Nováček na startu'}
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function render(){
+ const km=data.runs.reduce((a,r)=>a+r.km,0),xp=data.runs.reduce((a,r)=>a+r.xp,0),level=Math.floor(xp/100)+1,prog=xp%100;
+ $('level').textContent='LEVEL '+level;$('rank').textContent=rank(level);$('xp-total').textContent=xp+' XP celkem';$('xp-next').textContent=prog+' / 100 XP';$('xp-bar').style.width=prog+'%';
+ $('total-km').textContent=km.toFixed(1);$('run-count').textContent=data.runs.length;
+ const unlocked=achievements.filter(a=>a.test(data.runs,km));$('unlocked-count').textContent=unlocked.length+'/8';$('ach-progress').textContent=unlocked.length+' / 8 splněno';
+ $('achievements').innerHTML=achievements.map(a=>{const done=unlocked.includes(a);return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ SPLNĚNO':'ZAMČENO'}</span><div class="ico">${a.icon}</div><b>${a.name}</b><small>${a.desc}</small></div>`}).join('');
+ $('history-count').textContent=data.runs.length+' záznamů';
+ const sorted=[...data.runs].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+ $('history').className=sorted.length?'':'empty';
+ $('history').innerHTML=sorted.length?sorted.map(r=>`<div class="run"><div><strong>${r.km.toFixed(2)} km · ${esc(r.pace)} min/km</strong><small>${esc(r.date)} · ${esc(r.feeling)}</small></div><div class="run-right"><b>+${r.xp} XP</b><br><button class="delete" data-delete="${r.id}" aria-label="Smazat běh">×</button></div></div>`).join(''):'Zatím žádné běhy. První kilometr čeká!';
+}
+$('run-form').addEventListener('submit',e=>{
+ e.preventDefault();const distance=Number($('km').value),date=$('date').value,pace=$('pace').value.trim();
+ if(!Number.isFinite(distance)||distance<=0||!date||!/^([0-9]{1,2}):([0-5][0-9])$/.test(pace)){toast('Zkontroluj zadané údaje.');return}
+ const first=!data.runs.some(r=>weekKey(r.date)===weekKey(date));
+ const gained=Math.round(distance*10)+20+(first?10:0);
+ data.runs.push({id:Date.now(),km:distance,date,pace,feeling:$('feeling').value,xp:gained});
+ if(save()){render();$('km').value='';toast('Běh uložen! +'+gained+' XP ⚔️')}
+});
+$('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Opravdu smazat tento běh?')){data.runs=data.runs.filter(r=>String(r.id)!==b.dataset.delete);save();render();toast('Běh smazán.')}});
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Runner Quest',version:1,runs:data.runs},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runner-quest-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Záloha připravena.')};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.runs)||!obj.runs.every(r=>Number.isFinite(Number(r.km))&&r.date&&r.pace)){throw Error('invalid')}if(confirm('Import nahradí současnou historii. Pokračovat?')){data={runs:obj.runs.map(r=>({...r,km:Number(r.km),xp:Number(r.xp)||Math.round(Number(r.km)*10)+20}))};save();render();toast('Záloha obnovena.')}}catch{toast('Soubor zálohy není platný.')}e.target.value=''};
+$('reset').onclick=()=>{if(confirm('Opravdu smazat všechny běhy? Doporučujeme nejdřív vytvořit zálohu.')){data={runs:[]};save();render();toast('Deník byl vymazán.')}};
+$('date').value=new Date().toISOString().slice(0,10);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script>
+</body></html>
