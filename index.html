@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101812"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Runner Quest">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>RUNNER QUEST 2.0</title>
+<title>RUNNER QUEST 3.0</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#29372d;--muted:#9aab9e;--text:#f2f7f3;--green:#a3f36b;--green2:#5fc64c;--gold:#ffd36b;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203526 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -23,7 +23,7 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 @media(min-width:620px){main{padding-top:32px}.hero,.panel{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
-<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">RPG EDITION · 2.0</div></div>
+<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 3.0</div></div>
 <section class="hero">
  <div class="eyebrow">TVŮJ BĚŽECKÝ PROFIL</div><div class="level" id="level">LEVEL 1</div>
  <div class="rankline"><div class="rank" id="rank">Nováček na startu</div><div class="rank-badge" id="rank-badge">HODNOST I / X</div></div>
@@ -39,11 +39,12 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
  <p class="hint">10 XP za každý kilometr + 20 XP za dokončený běh + 10 XP za první běh v týdnu. Tempo a pocit jsou jen pro tvoje statistiky.</p>
 </section>
 <section class="panel"><div class="section-title"><h2>⚔️ Aktivní questy</h2><small>Obnovují se automaticky</small></div><div id="quests"></div></section>
+<section class="panel"><div class="section-title"><h2>🏅 Osobní rekordy</h2><small>Automaticky z tvých běhů</small></div><div class="grid" id="records"></div><p class="hint">Tempo je porovnáváno jako průměr za celý zaznamenaný běh. Měsíční rekordy se počítají podle kalendářního měsíce.</p></section>
 <section class="panel"><div class="section-title"><h2>🏅 Tvoje hodnosti</h2><small>Každých 10 levelů</small></div><div class="grid" id="ranks"></div></section>
 <section class="panel"><div class="section-title"><h2>🏆 Achievementy</h2><small id="ach-progress">0 / 12 splněno</small></div><div class="grid" id="achievements"></div></section>
 <section class="panel"><div class="section-title"><h2>📜 Historie běhů</h2><small id="history-count">0 záznamů</small></div><div id="history" class="empty">Zatím žádné běhy. První kilometr čeká!</div></section>
 <section class="panel"><h2>💾 Tvoje data</h2><div class="tools"><button class="secondary" id="export">Exportovat zálohu</button><button class="secondary" id="import">Obnovit ze zálohy</button><button class="danger" id="reset">Smazat všechna data</button></div><input id="file" type="file" accept="application/json,.json" hidden><p class="hint">Data zůstávají uložená v tomto zařízení. Pravidelně exportuj zálohu. Aktualizace aplikace tvoje běhy zachová.</p></section>
-<footer>RUNNER QUEST 2.0 · Tvoje tempo, tvoje cesta.</footer></main><div class="toast" id="toast"></div>
+<footer>RUNNER QUEST 3.0 · Tvoje tempo, tvoje cesta.</footer></main><div class="toast" id="toast"></div>
 <script>
 const KEY='runnerQuestDataV1';const $=id=>document.getElementById(id);
 const ranks=['Nováček na startu','První kilometry','Hledač stezek','Vytrvalý průzkumník','Lesní běžec','Silniční bojovník','Mistr tempa','Běžecký veterán','Elitní vytrvalec','Běžecká legenda'];
@@ -70,6 +71,25 @@ function weekKey(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()-
 function weekRuns(runs){const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const key=weekKey(monday.toISOString().slice(0,10));return runs.filter(r=>weekKey(r.date)===key)}
 function monthRuns(runs){const n=new Date();return runs.filter(r=>{const d=new Date(r.date+'T12:00:00');return d.getFullYear()===n.getFullYear()&&d.getMonth()===n.getMonth()})}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function paceSeconds(value){const m=String(value||'').match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):Infinity}
+function paceText(seconds){if(!Number.isFinite(seconds))return '—';return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
+function monthLabel(key){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('cs-CZ',{month:'long',year:'numeric'})}
+function recordCard(icon,title,value,detail){return `<div class="achievement done"><div class="ico">${icon}</div><small>${title}</small><b style="font-size:20px;margin:5px 0">${value}</b><small>${detail}</small></div>`}
+function renderRecords(){
+ const runs=[...data.runs];
+ if(!runs.length){$('records').innerHTML='<div class="empty" style="grid-column:1/-1">Zatím nemáš žádné rekordy. Zapiš první běh a začneš je sbírat!</div>';return}
+ const fastest=runs.map(r=>({...r,_pace:paceSeconds(r.pace)})).filter(r=>Number.isFinite(r._pace)).sort((a,b)=>a._pace-b._pace)[0];
+ const longest=[...runs].sort((a,b)=>Number(b.km)-Number(a.km))[0];
+ const months={};for(const r of runs){const key=String(r.date).slice(0,7);if(!/^\d{4}-\d{2}$/.test(key))continue;months[key]??={km:0,count:0};months[key].km+=Number(r.km)||0;months[key].count++}
+ const bestKm=Object.entries(months).sort((a,b)=>b[1].km-a[1].km)[0];
+ const bestCount=Object.entries(months).sort((a,b)=>b[1].count-a[1].count)[0];
+ $('records').innerHTML=[
+  recordCard('⚡','NEJRYCHLEJŠÍ PRŮMĚRNÉ TEMPO',fastest?paceText(fastest._pace)+' min/km':'—',fastest?`${Number(fastest.km).toFixed(2)} km · ${fastest.date}`:'Bez záznamu'),
+  recordCard('⛰️','NEJDELŠÍ BĚH',Number(longest.km).toFixed(2)+' km',longest.date+' · '+esc(longest.pace)+' min/km'),
+  recordCard('🌕','NEJVÍCE KM ZA MĚSÍC',bestKm?bestKm[1].km.toFixed(2)+' km':'—',bestKm?monthLabel(bestKm[0]):'Bez záznamu'),
+  recordCard('🔥','NEJVÍCE BĚHŮ ZA MĚSÍC',bestCount?bestCount[1].count+' běhů':'—',bestCount?monthLabel(bestCount[0]):'Bez záznamu')
+ ].join('');
+}
 function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
 function render(){
  const km=data.runs.reduce((a,r)=>a+Number(r.km),0),xp=data.runs.reduce((a,r)=>a+Number(r.xp||0),0),level=Math.min(100,Math.floor(xp/100)+1),prog=level===100?100:xp%100,rankIndex=Math.min(9,Math.floor((level-1)/10));
@@ -77,6 +97,7 @@ function render(){
  $('total-km').textContent=km.toFixed(1);$('run-count').textContent=data.runs.length;
  const unlocked=milestones.filter(a=>a.test(data.runs,km));$('unlocked-count').textContent=unlocked.length+'/'+milestones.length;$('ach-progress').textContent=unlocked.length+' / '+milestones.length+' splněno';
  $('achievements').innerHTML=milestones.map(a=>{const done=unlocked.includes(a);return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ SPLNĚNO':'ZAMČENO'}</span><div class="ico">${a.icon}</div><b>${a.name}</b><small>${a.desc}</small></div>`}).join('');
+ renderRecords();
  $('ranks').innerHTML=ranks.map((r,i)=>{const min=i*10+1,done=level>=min;return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ ZÍSKÁNO':'LEVEL '+min}</span><div class="ico">${rankIcons[i]}</div><b>${r}</b><small>Levely ${min}–${i===9?100:min+9}</small></div>`}).join('');
  const wr=weekRuns(data.runs),mr=monthRuns(data.runs),wk=wr.reduce((a,r)=>a+r.km,0),mk=mr.reduce((a,r)=>a+r.km,0);
  const goals=[{name:'Týdenní výprava',desc:'Uběhni 10 km během tohoto týdne.',value:wk,goal:10,unit:'km',icon:'🗓️'},{name:'Měsíční expedice',desc:'Uběhni 30 km během tohoto měsíce.',value:mk,goal:30,unit:'km',icon:'🌕'},{name:'Pravidelný dobrodruh',desc:'Absolvuj 3 běhy během tohoto týdne.',value:wr.length,goal:3,unit:'běhy',icon:'🔥'}];
@@ -87,7 +108,7 @@ function render(){
 $('run-form').addEventListener('submit',e=>{e.preventDefault();const distance=Number($('km').value),date=$('date').value,pace=$('pace').value.trim();if(!Number.isFinite(distance)||distance<=0||!date||!/^([0-9]{1,2}):([0-5][0-9])$/.test(pace)){toast('Zkontroluj zadané údaje.');return}
  const first=!data.runs.some(r=>weekKey(r.date)===weekKey(date));const gained=Math.round(distance*10)+20+(first?10:0);data.runs.push({id:Date.now(),km:distance,date,pace,feeling:$('feeling').value,xp:gained});if(save()){render();$('km').value='';toast('Výprava zaznamenána! +'+gained+' XP ⚔️')}});
 $('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Opravdu smazat tento běh?')){data.runs=data.runs.filter(r=>String(r.id)!==b.dataset.delete);save();render();toast('Běh smazán.')}});
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Runner Quest',version:2,runs:data.runs},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runner-quest-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Záloha připravena.')};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Runner Quest',version:3,runs:data.runs},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runner-quest-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Záloha připravena.')};
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.runs)||!obj.runs.every(r=>Number.isFinite(Number(r.km))&&r.date&&r.pace))throw Error('invalid');if(confirm('Import nahradí současnou historii. Pokračovat?')){data={runs:obj.runs.map(r=>({...r,km:Number(r.km),xp:Number(r.xp)||Math.round(Number(r.km)*10)+20}))};save();render();toast('Záloha obnovena.')}}catch{toast('Soubor zálohy není platný.')}e.target.value=''};
 $('reset').onclick=()=>{if(confirm('Opravdu smazat všechny běhy? Doporučujeme nejdřív vytvořit zálohu.')){data={runs:[]};save();render();toast('Deník byl vymazán.')}};
 $('date').value=new Date().toISOString().slice(0,10);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
