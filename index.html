@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101812"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Runner Quest">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>RUNNER QUEST 3.0</title>
+<title>RUNNER QUEST 3.1</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#29372d;--muted:#9aab9e;--text:#f2f7f3;--green:#a3f36b;--green2:#5fc64c;--gold:#ffd36b;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203526 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -19,11 +19,17 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;fle
 .quest{background:#101811;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.quest-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.quest b{font-size:13px}.quest small{color:var(--muted);font-size:11px}.quest .bar{margin-top:9px;height:7px}.quest .bar i{background:linear-gradient(90deg,#d9a83b,var(--gold))}
 .run{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.run:last-child{border:0;padding-bottom:0}.run strong{font-size:15px}.run small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.run-right{text-align:right;white-space:nowrap}.run-right b{color:var(--green);font-size:13px}.delete{background:none;color:var(--muted);padding:4px 7px;font-size:18px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1;min-width:125px;font-size:12px}.empty{color:var(--muted);text-align:center;padding:18px 5px;font-size:13px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--green);color:#12200e;padding:12px 17px;border-radius:99px;font-weight:850;font-size:13px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #0008;z-index:5;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.view{display:none}.view.active{display:block}
+.nav{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0b100df2;border-top:1px solid var(--line);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:12px;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;line-height:1.15;min-width:0}
+.nav button .nav-ico{font-size:19px;line-height:1.1}.nav button.active{background:#1b2b1d;border-color:#385334;color:var(--green)}
+main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 @media(min-width:620px){main{padding-top:32px}.hero,.panel{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
-<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 3.0</div></div>
+<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 3.1</div></div>
+<div class="view active" id="view-overview">
 <section class="hero">
  <div class="eyebrow">TVŮJ BĚŽECKÝ PROFIL</div><div class="level" id="level">LEVEL 1</div>
  <div class="rankline"><div class="rank" id="rank">Nováček na startu</div><div class="rank-badge" id="rank-badge">HODNOST I / X</div></div>
@@ -39,12 +45,28 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
  <p class="hint">10 XP za každý kilometr + 20 XP za dokončený běh + 10 XP za první běh v týdnu. Tempo a pocit jsou jen pro tvoje statistiky.</p>
 </section>
 <section class="panel"><div class="section-title"><h2>⚔️ Aktivní questy</h2><small>Obnovují se automaticky</small></div><div id="quests"></div></section>
+</div>
+<div class="view" id="view-records">
 <section class="panel"><div class="section-title"><h2>🏅 Osobní rekordy</h2><small>Automaticky z tvých běhů</small></div><div class="grid" id="records"></div><p class="hint">Tempo je porovnáváno jako průměr za celý zaznamenaný běh. Měsíční rekordy se počítají podle kalendářního měsíce.</p></section>
+</div>
+<div class="view" id="view-badges">
 <section class="panel"><div class="section-title"><h2>🏅 Tvoje hodnosti</h2><small>Každých 10 levelů</small></div><div class="grid" id="ranks"></div></section>
 <section class="panel"><div class="section-title"><h2>🏆 Achievementy</h2><small id="ach-progress">0 / 12 splněno</small></div><div class="grid" id="achievements"></div></section>
+</div>
+<div class="view" id="view-journal">
 <section class="panel"><div class="section-title"><h2>📜 Historie běhů</h2><small id="history-count">0 záznamů</small></div><div id="history" class="empty">Zatím žádné běhy. První kilometr čeká!</div></section>
+</div>
+<div class="view" id="view-data">
 <section class="panel"><h2>💾 Tvoje data</h2><div class="tools"><button class="secondary" id="export">Exportovat zálohu</button><button class="secondary" id="import">Obnovit ze zálohy</button><button class="danger" id="reset">Smazat všechna data</button></div><input id="file" type="file" accept="application/json,.json" hidden><p class="hint">Data zůstávají uložená v tomto zařízení. Pravidelně exportuj zálohu. Aktualizace aplikace tvoje běhy zachová.</p></section>
-<footer>RUNNER QUEST 3.0 · Tvoje tempo, tvoje cesta.</footer></main><div class="toast" id="toast"></div>
+</div>
+<footer>RUNNER QUEST 3.1 · Tvoje tempo, tvoje cesta.</footer></main>
+<nav class="nav" aria-label="Hlavní navigace">
+ <button class="active" type="button" data-tab="overview"><span class="nav-ico">🏠</span><span>Přehled</span></button>
+ <button type="button" data-tab="records"><span class="nav-ico">🏅</span><span>Rekordy</span></button>
+ <button type="button" data-tab="badges"><span class="nav-ico">🎖️</span><span>Odznaky</span></button>
+ <button type="button" data-tab="journal"><span class="nav-ico">📜</span><span>Deník</span></button>
+ <button type="button" data-tab="data"><span class="nav-ico">💾</span><span>Data</span></button>
+</nav><div class="toast" id="toast"></div>
 <script>
 const KEY='runnerQuestDataV1';const $=id=>document.getElementById(id);
 const ranks=['Nováček na startu','První kilometry','Hledač stezek','Vytrvalý průzkumník','Lesní běžec','Silniční bojovník','Mistr tempa','Běžecký veterán','Elitní vytrvalec','Běžecká legenda'];
@@ -111,5 +133,6 @@ $('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Runner Quest',version:3,runs:data.runs},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runner-quest-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Záloha připravena.')};
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.runs)||!obj.runs.every(r=>Number.isFinite(Number(r.km))&&r.date&&r.pace))throw Error('invalid');if(confirm('Import nahradí současnou historii. Pokračovat?')){data={runs:obj.runs.map(r=>({...r,km:Number(r.km),xp:Number(r.xp)||Math.round(Number(r.km)*10)+20}))};save();render();toast('Záloha obnovena.')}}catch{toast('Soubor zálohy není platný.')}e.target.value=''};
 $('reset').onclick=()=>{if(confirm('Opravdu smazat všechny běhy? Doporučujeme nejdřív vytvořit zálohu.')){data={runs:[]};save();render();toast('Deník byl vymazán.')}};
+document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const tab=b.dataset.tab;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo({top:0,behavior:'smooth'});});
 $('date').value=new Date().toISOString().slice(0,10);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
 </script></body></html>
