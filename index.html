@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101812"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Runner Quest">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>RUNNER QUEST 3.1</title>
+<title>RUNNER QUEST 3.2</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#29372d;--muted:#9aab9e;--text:#f2f7f3;--green:#a3f36b;--green2:#5fc64c;--gold:#ffd36b;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203526 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -20,6 +20,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;fle
 .run{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.run:last-child{border:0;padding-bottom:0}.run strong{font-size:15px}.run small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.run-right{text-align:right;white-space:nowrap}.run-right b{color:var(--green);font-size:13px}.delete{background:none;color:var(--muted);padding:4px 7px;font-size:18px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1;min-width:125px;font-size:12px}.empty{color:var(--muted);text-align:center;padding:18px 5px;font-size:13px}.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--green);color:#12200e;padding:12px 17px;border-radius:99px;font-weight:850;font-size:13px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #0008;z-index:5;max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
 .view{display:none}.view.active{display:block}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-head h2{margin:0}.month-nav{display:flex;align-items:center;gap:8px}.month-nav button{padding:7px 11px;background:var(--panel2);color:var(--text);border:1px solid var(--line)}.month-name{font-size:13px;font-weight:800;min-width:118px;text-align:center}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calendar-weekday{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:4px 0}.calendar-day{min-height:42px;border:1px solid #ffffff0b;background:#ffffff06;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative;font-size:12px;color:var(--text)}.calendar-day.empty{background:transparent;border-color:transparent}.calendar-day.today{border-color:#779e61}.calendar-day.ran{background:#20351e;border-color:#639c4c;color:var(--green);font-weight:900}.calendar-day.ran:after{content:'';position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--green)}.calendar-legend{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;margin-top:10px}.legend-dot{width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block}.chart-wrap{background:#101811;border:1px solid var(--line);border-radius:15px;padding:12px;margin-top:12px}.chart-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px;font-weight:800;margin-bottom:6px}.chart-title small{font-size:10px;color:var(--muted);font-weight:500}.chart-svg{width:100%;height:auto;display:block;overflow:visible}.chart-empty{color:var(--muted);font-size:12px;text-align:center;padding:24px 8px}
 .nav{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:#0b100df2;border-top:1px solid var(--line);backdrop-filter:blur(16px);display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:12px;padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;line-height:1.15;min-width:0}
 .nav button .nav-ico{font-size:19px;line-height:1.1}.nav button.active{background:#1b2b1d;border-color:#385334;color:var(--green)}
@@ -28,7 +29,7 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 @media(min-width:620px){main{padding-top:32px}.hero,.panel{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}}
 </style></head>
 <body><main>
-<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 3.1</div></div>
+<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 3.2</div></div>
 <div class="view active" id="view-overview">
 <section class="hero">
  <div class="eyebrow">TVŮJ BĚŽECKÝ PROFIL</div><div class="level" id="level">LEVEL 1</div>
@@ -36,6 +37,7 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
  <div class="xp-line"><span id="xp-total">0 XP celkem</span><span id="xp-next">0 / 100 XP</span></div><div class="bar"><i id="xp-bar"></i></div>
  <div class="stats"><div class="stat"><b id="total-km">0</b><small>UBĚHNUTO KM</small></div><div class="stat"><b id="run-count">0</b><small>BĚHŮ</small></div><div class="stat"><b id="unlocked-count">0/12</b><small>ODZNAKŮ</small></div></div>
 </section>
+<section class="panel"><div class="calendar-head"><h2>📅 Běžecký kalendář</h2><div class="month-nav"><button type="button" id="cal-prev" aria-label="Předchozí měsíc">‹</button><span class="month-name" id="cal-month"></span><button type="button" id="cal-next" aria-label="Další měsíc">›</button></div></div><div class="calendar-grid" id="calendar"></div><div class="calendar-legend"><span class="legend-dot"></span> Den, kdy jsi běžel</div></section>
 <section class="panel"><h2>＋ Zapsat nový běh</h2><form id="run-form">
  <div class="field"><label for="date">DATUM</label><input id="date" type="date" required></div>
  <div class="field"><label for="km">VZDÁLENOST (KM)</label><input id="km" type="number" min="0.1" max="200" step="0.01" placeholder="5.00" required inputmode="decimal"></div>
@@ -48,6 +50,7 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 </div>
 <div class="view" id="view-records">
 <section class="panel"><div class="section-title"><h2>🏅 Osobní rekordy</h2><small>Automaticky z tvých běhů</small></div><div class="grid" id="records"></div><p class="hint">Tempo je porovnáváno jako průměr za celý zaznamenaný běh. Měsíční rekordy se počítají podle kalendářního měsíce.</p></section>
+<section class="panel"><div class="section-title"><h2>📈 Vývoj běhání</h2><small>Posledních 12 běhů</small></div><div class="chart-wrap"><div class="chart-title">🏃 Vzdálenost <small>kilometry na jeden běh</small></div><div id="distance-chart"></div></div><div class="chart-wrap"><div class="chart-title">⚡ Tempo <small>minuty na kilometr · nižší je lepší</small></div><div id="pace-chart"></div></div><p class="hint">Grafy se automaticky aktualizují po přidání nebo smazání běhu. Zobrazují posledních 12 běhů chronologicky.</p></section>
 </div>
 <div class="view" id="view-badges">
 <section class="panel"><div class="section-title"><h2>🏅 Tvoje hodnosti</h2><small>Každých 10 levelů</small></div><div class="grid" id="ranks"></div></section>
@@ -59,7 +62,7 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 <div class="view" id="view-data">
 <section class="panel"><h2>💾 Tvoje data</h2><div class="tools"><button class="secondary" id="export">Exportovat zálohu</button><button class="secondary" id="import">Obnovit ze zálohy</button><button class="danger" id="reset">Smazat všechna data</button></div><input id="file" type="file" accept="application/json,.json" hidden><p class="hint">Data zůstávají uložená v tomto zařízení. Pravidelně exportuj zálohu. Aktualizace aplikace tvoje běhy zachová.</p></section>
 </div>
-<footer>RUNNER QUEST 3.1 · Tvoje tempo, tvoje cesta.</footer></main>
+<footer>RUNNER QUEST 3.2 · Tvoje tempo, tvoje cesta.</footer></main>
 <nav class="nav" aria-label="Hlavní navigace">
  <button class="active" type="button" data-tab="overview"><span class="nav-ico">🏠</span><span>Přehled</span></button>
  <button type="button" data-tab="records"><span class="nav-ico">🏅</span><span>Rekordy</span></button>
@@ -97,6 +100,32 @@ function paceSeconds(value){const m=String(value||'').match(/^(\d{1,2}):([0-5]\d
 function paceText(seconds){if(!Number.isFinite(seconds))return '—';return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
 function monthLabel(key){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('cs-CZ',{month:'long',year:'numeric'})}
 function recordCard(icon,title,value,detail){return `<div class="achievement done"><div class="ico">${icon}</div><small>${title}</small><b style="font-size:20px;margin:5px 0">${value}</b><small>${detail}</small></div>`}
+let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+function renderCalendar(){
+ const year=calendarMonth.getFullYear(),month=calendarMonth.getMonth();
+ $('cal-month').textContent=calendarMonth.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});
+ const first=new Date(year,month,1).getDay(),offset=(first+6)%7,days=new Date(year,month+1,0).getDate();
+ const runDays=new Set(data.runs.map(r=>String(r.date).slice(0,10)));
+ const today=new Date(),todayKey=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ const labels=['PO','ÚT','ST','ČT','PÁ','SO','NE'];let html=labels.map(x=>`<div class="calendar-weekday">${x}</div>`).join('');
+ for(let i=0;i<offset;i++)html+='<div class="calendar-day empty"></div>';
+ for(let day=1;day<=days;day++){const key=year+'-'+String(month+1).padStart(2,'0')+'-'+String(day).padStart(2,'0'),ran=runDays.has(key),todayClass=key===todayKey?' today':'';html+=`<div class="calendar-day${ran?' ran':''}${todayClass}"${ran?` title="Běh zaznamenán"`:''}>${day}</div>`}
+ $('calendar').innerHTML=html;
+}
+function renderLineChart(target,values,formatter,unit){
+ const el=$(target);if(!values.length){el.innerHTML='<div class="chart-empty">Zatím není dost dat. Zapiš svůj první běh!</div>';return}
+ const W=340,H=166,L=34,R=10,T=12,B=30,innerW=W-L-R,innerH=H-T-B;
+ const nums=values.map(v=>v.value),min=Math.min(...nums),max=Math.max(...nums),pad=(max-min)||Math.max(max*.15,.5),lo=Math.max(0,min-pad*.18),hi=max+pad*.18;
+ const x=i=>L+(values.length===1?innerW/2:i*innerW/(values.length-1)),y=v=>T+(hi-v)/(hi-lo)*innerH;
+ const pts=values.map((v,i)=>`${x(i)},${y(v.value)}`).join(' ');
+ let grid='';for(let i=0;i<4;i++){const gy=T+i*innerH/3,gv=hi-i*(hi-lo)/3;grid+=`<line x1="${L}" y1="${gy}" x2="${W-R}" y2="${gy}" stroke="#344238" stroke-width="1"/><text x="${L-6}" y="${gy+3}" text-anchor="end" fill="#9aab9e" font-size="9">${formatter(gv)}</text>`}
+ const circles=values.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v.value)}" r="3.5" fill="#a3f36b"><title>${v.date}: ${formatter(v.value)} ${unit}</title></circle>`).join('');
+ const labels=values.map((v,i)=>i===0||i===values.length-1||i===Math.floor((values.length-1)/2)?`<text x="${x(i)}" y="${H-8}" text-anchor="middle" fill="#9aab9e" font-size="9">${v.date.slice(5)}</text>`:'').join('');
+ el.innerHTML=`<svg class="chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Graf ${unit}">${grid}<polyline points="${pts}" fill="none" stroke="#a3f36b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${circles}${labels}</svg>`;
+}
+function renderCharts(){const runs=[...data.runs].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).slice(-12);renderLineChart('distance-chart',runs.map(r=>({date:r.date,value:Number(r.km)})),v=>v.toFixed(1),'km');renderLineChart('pace-chart',runs.map(r=>({date:r.date,value:paceSeconds(r.pace)})).filter(r=>Number.isFinite(r.value)),v=>paceText(Math.round(v)),'min/km')}
+$('cal-prev').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderCalendar()});
+$('cal-next').addEventListener('click',()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderCalendar()});
 function renderRecords(){
  const runs=[...data.runs];
  if(!runs.length){$('records').innerHTML='<div class="empty" style="grid-column:1/-1">Zatím nemáš žádné rekordy. Zapiš první běh a začneš je sbírat!</div>';return}
@@ -119,7 +148,7 @@ function render(){
  $('total-km').textContent=km.toFixed(1);$('run-count').textContent=data.runs.length;
  const unlocked=milestones.filter(a=>a.test(data.runs,km));$('unlocked-count').textContent=unlocked.length+'/'+milestones.length;$('ach-progress').textContent=unlocked.length+' / '+milestones.length+' splněno';
  $('achievements').innerHTML=milestones.map(a=>{const done=unlocked.includes(a);return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ SPLNĚNO':'ZAMČENO'}</span><div class="ico">${a.icon}</div><b>${a.name}</b><small>${a.desc}</small></div>`}).join('');
- renderRecords();
+ renderRecords();renderCharts();renderCalendar();
  $('ranks').innerHTML=ranks.map((r,i)=>{const min=i*10+1,done=level>=min;return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ ZÍSKÁNO':'LEVEL '+min}</span><div class="ico">${rankIcons[i]}</div><b>${r}</b><small>Levely ${min}–${i===9?100:min+9}</small></div>`}).join('');
  const wr=weekRuns(data.runs),mr=monthRuns(data.runs),wk=wr.reduce((a,r)=>a+r.km,0),mk=mr.reduce((a,r)=>a+r.km,0);
  const goals=[{name:'Týdenní výprava',desc:'Uběhni 10 km během tohoto týdne.',value:wk,goal:10,unit:'km',icon:'🗓️'},{name:'Měsíční expedice',desc:'Uběhni 30 km během tohoto měsíce.',value:mk,goal:30,unit:'km',icon:'🌕'},{name:'Pravidelný dobrodruh',desc:'Absolvuj 3 běhy během tohoto týdne.',value:wr.length,goal:3,unit:'běhy',icon:'🔥'}];
