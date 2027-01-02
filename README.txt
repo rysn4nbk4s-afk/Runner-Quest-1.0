@@ -1,4 +1,4 @@
-RUNNER QUEST 4.3 – BĚHOZEM
+RUNNER QUEST 4.4 – BĚHOZEM
 
 Novinka:
 - Tempo při zápisu běhu se zadává do dvou číselných polí: minuty a sekundy. Dvojtečku není potřeba psát.
@@ -16,3 +16,6 @@ Zachováno z verze 4.2:
 
 Nasazení:
 Nahraj všech 6 souborů z tohoto ZIPu do kořene GitHub repozitáře a potvrď Commit changes. Před aktualizací doporučujeme exportovat zálohu přes kartu Data.
+
+
+Oprava 4.4: opraven výpočet aktuálního týdne pro týdenní questy. Výpočet nyní používá místní kalendářní datum a nepřevádí pondělí přes UTC.
