@@ -1,16 +1,18 @@
-RUNNER QUEST 4.0 – BĚHOZEM
+RUNNER QUEST 4.3 – BĚHOZEM
 
-Novinky:
+Novinka:
+- Tempo při zápisu běhu se zadává do dvou číselných polí: minuty a sekundy. Dvojtečku není potřeba psát.
+- Po uložení se tempo uloží ve stejném formátu jako dříve (např. 5:30), takže historie, rekordy, grafy i starší běhy zůstávají kompatibilní.
+
+Zachováno z verze 4.2:
 - Šestá záložka Mapa s jednou ilustrovanou mapou Běhozemi.
 - Pět oblastí s klikacími body, stavy a detailními questy.
 - Questy se vyhodnocují z historie běhů.
 - Odemčení kombinuje celkovou vzdálenost a dokončení předchozí oblasti.
 - Dokončené oblasti a odemčení se ukládají trvale.
-- Záloha JSON nyní obsahuje běhy i postup v Běhozemi.
-
-DŮLEŽITÉ:
-Aplikace zachovává localStorage klíč runnerQuestDataV1. Stávající běhy, XP a původních 12 odznaků zůstávají zachovány. Před aktualizací doporučujeme exportovat zálohu přes kartu Data.
+- Spodní navigace v pořadí Přehled, Mapa, Rekordy, Odznaky, Deník, Data.
+- Kalendář je na kartě Přehled pod formulářem pro zápis nového běhu.
+- Záloha JSON obsahuje běhy i postup v Běhozemi.
 
 Nasazení:
-Nahraj do kořene GitHub repozitáře všechny soubory: index.html, sw.js, manifest.webmanifest, icon.svg a behozem-map.png. Potvrď změny tlačítkem Commit changes.
-Po nasazení zavři a znovu otevři aplikaci, případně ji obnov.
+Nahraj všech 6 souborů z tohoto ZIPu do kořene GitHub repozitáře a potvrď Commit changes. Před aktualizací doporučujeme exportovat zálohu přes kartu Data.
