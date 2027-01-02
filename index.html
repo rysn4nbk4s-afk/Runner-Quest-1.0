@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#101812"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Runner Quest">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>RUNNER QUEST 3.2</title>
+<title>RUNNER QUEST 4.0 – Běhozem</title>
 <style>
 :root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#29372d;--muted:#9aab9e;--text:#f2f7f3;--green:#a3f36b;--green2:#5fc64c;--gold:#ffd36b;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#203526 0,transparent 55%),var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -27,9 +27,27 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;fle
 main{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 @media(min-width:620px){main{padding-top:32px}.hero,.panel{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* BĚHOZEM – fantasy mapa */
+.map-intro{color:var(--muted);font-size:13px;margin:-5px 0 14px}
+.world-map{position:relative;width:100%;overflow:hidden;border:1px solid #806c45;border-radius:17px;background:#1a241d;box-shadow:0 12px 30px #0006;isolation:isolate}
+.world-map img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.world-map:after{content:"";position:absolute;inset:0;pointer-events:none;border:5px solid #d5b87933;border-radius:17px;box-shadow:inset 0 0 38px #09110dbb}
+.region-fog{position:absolute;z-index:1;pointer-events:none;width:29%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse at center,#d4ddd9d9 0%,#bfcac6a8 38%,#bfcac65c 60%,transparent 78%);filter:blur(7px);opacity:.94;transition:opacity .35s}.region-fog.hidden{opacity:0}
+.map-pin{position:absolute;z-index:2;transform:translate(-50%,-50%);min-width:76px;max-width:118px;min-height:56px;padding:6px 8px;border:1px solid #e8d39b;border-radius:13px;background:#17251ddd;color:#fff8df;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 12px #0009;font-size:10px;line-height:1.15;text-align:center;backdrop-filter:blur(4px)}
+.map-pin .pin-ico{font-size:20px;line-height:1.1}.map-pin .pin-name{font-weight:900;text-shadow:0 1px 3px #000}.map-pin .pin-state{font-size:9px;color:#d9d0b6}.map-pin.active{border:2px solid var(--gold);background:#263b24f2;box-shadow:0 0 0 3px #ffd36b33,0 4px 15px #000b}.map-pin.done{border:2px solid #ffdc79;background:#61491eeF}.map-pin.done .pin-state{color:#ffe49a}.map-pin.locked{filter:saturate(.55);background:#18201ddf;border-color:#849087}.map-pin.locked .pin-state{color:#c4c7c1}
+.map-pin:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;color:var(--muted);font-size:11px}.map-legend span{display:flex;align-items:center;gap:5px}
+.legend-symbol{width:9px;height:9px;border-radius:50%;display:inline-block;background:#7c9a70}.legend-symbol.lock{background:#737c77}.legend-symbol.gold{background:var(--gold)}
+.world-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.world-stat{background:#ffffff08;border:1px solid #ffffff0b;border-radius:12px;padding:10px}.world-stat b{display:block;font-size:18px}.world-stat small{font-size:10px;color:var(--muted)}
+.area-detail{margin-top:14px;background:linear-gradient(145deg,#1c2a20,#101811);border:1px solid #526448;border-radius:17px;padding:16px;scroll-margin-top:12px}.area-detail h2{margin:0 0 5px;font-size:20px}.area-subtitle{color:var(--muted);font-size:12px;margin-bottom:12px}.area-status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #526448;border-radius:99px;color:var(--green);font-size:10px;font-weight:900;margin-bottom:10px}.area-status.locked{color:#c1c7c1;border-color:#59625b}.area-status.done{color:#ffdc79;border-color:#a78643}.area-detail .bar{margin:10px 0 6px}.area-progress{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800}.area-detail .quest-meta{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}.area-reward{margin-top:13px;padding:10px;border-radius:12px;background:#ffd36b12;border:1px solid #ffd36b30;font-size:12px}.area-reward b{color:var(--gold)}
+.map-lock-note{padding:10px 12px;background:#ffffff08;border-radius:12px;color:#d4d8d2;font-size:12px;margin-top:12px}
+@media(max-width:420px){.map-pin{min-width:62px;max-width:88px;min-height:48px;padding:4px 5px;border-radius:10px}.map-pin .pin-ico{font-size:17px}.map-pin .pin-name{font-size:9px}.map-pin .pin-state{font-size:8px}.world-summary{gap:5px}.world-stat{padding:8px}.world-stat b{font-size:16px}}
+.nav{grid-template-columns:repeat(6,1fr)}.nav button{font-size:9px;padding-left:1px;padding-right:1px}.nav button .nav-ico{font-size:18px}
+
 </style></head>
 <body><main>
-<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 3.2</div></div>
+<div class="top"><div class="brand">RUNNER <span>QUEST</span></div><div class="pill">HYBRID RPG · 4.0</div></div>
 <div class="view active" id="view-overview">
 <section class="hero">
  <div class="eyebrow">TVŮJ BĚŽECKÝ PROFIL</div><div class="level" id="level">LEVEL 1</div>
@@ -62,13 +80,32 @@ footer{text-align:center;color:#718276;font-size:10px;padding:8px}
 <div class="view" id="view-data">
 <section class="panel"><h2>💾 Tvoje data</h2><div class="tools"><button class="secondary" id="export">Exportovat zálohu</button><button class="secondary" id="import">Obnovit ze zálohy</button><button class="danger" id="reset">Smazat všechna data</button></div><input id="file" type="file" accept="application/json,.json" hidden><p class="hint">Data zůstávají uložená v tomto zařízení. Pravidelně exportuj zálohu. Aktualizace aplikace tvoje běhy zachová.</p></section>
 </div>
-<footer>RUNNER QUEST 3.2 · Tvoje tempo, tvoje cesta.</footer></main>
+<div class="view" id="view-map">
+<section class="panel">
+ <div class="section-title"><h2>🗺️ Běhozem</h2><small>Tvůj svět dobrodružství</small></div>
+ <p class="map-intro">Každý běh tě přibližuje k dalšímu dobrodružství. Prozkoumávej oblasti, plň jejich jedinečné questy a získej legendární pečetě.</p>
+ <div class="world-map" aria-label="Ilustrovaná mapa fantasy světa Běhozem">
+  <img src="behozem-map.png" alt="Fantasy mapa Běhozemi s lesy, horami, hradem, zeleným údolím a pouští" />
+  <div class="region-fog" data-fog="forest" style="left:23%;top:27%"></div><div class="region-fog" data-fog="ice" style="left:51%;top:13%"></div><div class="region-fog" data-fog="dragon" style="left:79%;top:25%"></div><div class="region-fog" data-fog="desert" style="left:76%;top:72%"></div>
+  <button class="map-pin" type="button" data-area="green" style="left:21%;top:70%"><span class="pin-ico">🌿</span><span class="pin-name">Zelené údolí</span><span class="pin-state"></span></button>
+  <button class="map-pin locked" type="button" data-area="forest" style="left:23%;top:27%"><span class="pin-ico">🌲</span><span class="pin-name">Temný les</span><span class="pin-state">🔒</span></button>
+  <button class="map-pin locked" type="button" data-area="ice" style="left:51%;top:13%"><span class="pin-ico">🏔️</span><span class="pin-name">Ledové hory</span><span class="pin-state">🔒</span></button>
+  <button class="map-pin locked" type="button" data-area="dragon" style="left:79%;top:25%"><span class="pin-ico">🐉</span><span class="pin-name">Dračí království</span><span class="pin-state">🔒</span></button>
+  <button class="map-pin locked" type="button" data-area="desert" style="left:76%;top:72%"><span class="pin-ico">🏜️</span><span class="pin-name">Poušť zapomnění</span><span class="pin-state">🔒</span></button>
+ </div>
+ <div class="map-legend"><span><i class="legend-symbol"></i> Odemčeno</span><span><i class="legend-symbol lock"></i> Neobjeveno</span><span><i class="legend-symbol gold"></i> Dokončeno · zlatá pečeť</span></div>
+ <div class="world-summary"><div class="world-stat"><b id="world-open">1/5</b><small>ODEMČENÉ OBLASTI</small></div><div class="world-stat"><b id="world-done">0/5</b><small>DOKONČENÉ OBLASTI</small></div><div class="world-stat"><b id="world-km">0 km</b><small>CELKEM UBĚHNUTO</small></div></div>
+ <div class="area-detail" id="area-detail" aria-live="polite"></div>
+</section>
+</div>
+<footer>RUNNER QUEST 4.0 · Běhozem čeká na tvé kroky.</footer></main>
 <nav class="nav" aria-label="Hlavní navigace">
  <button class="active" type="button" data-tab="overview"><span class="nav-ico">🏠</span><span>Přehled</span></button>
  <button type="button" data-tab="records"><span class="nav-ico">🏅</span><span>Rekordy</span></button>
  <button type="button" data-tab="badges"><span class="nav-ico">🎖️</span><span>Odznaky</span></button>
  <button type="button" data-tab="journal"><span class="nav-ico">📜</span><span>Deník</span></button>
  <button type="button" data-tab="data"><span class="nav-ico">💾</span><span>Data</span></button>
+ <button type="button" data-tab="map"><span class="nav-ico">🗺️</span><span>Mapa</span></button>
 </nav><div class="toast" id="toast"></div>
 <script>
 const KEY='runnerQuestDataV1';const $=id=>document.getElementById(id);
@@ -89,8 +126,9 @@ const milestones=[
 {id:'50runs',icon:'🔥',name:'Nezlomný',desc:'Absolvuj 50 běhů.',test:(r,k)=>r.length>=50},
 {id:'longrun',icon:'⛰️',name:'Dlouhá výprava',desc:'Uběhni alespoň 10 km v jednom běhu.',test:(r,k)=>r.some(x=>x.km>=10)}
 ];
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{"runs":[]}');return Array.isArray(x.runs)?x:{runs:[]}}catch{return{runs:[]}}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'{"runs":[]}');return Array.isArray(x.runs)?{...x,runs:x.runs,world:{unlocked:['green'],completed:[],...(x.world||{})}}:{runs:[],world:{unlocked:['green'],completed:[]}}}catch{return{runs:[],world:{unlocked:['green'],completed:[]}}}}
 let data=load();
+data.world??={unlocked:['green'],completed:[]};data.world.unlocked=Array.isArray(data.world.unlocked)?data.world.unlocked:['green'];data.world.completed=Array.isArray(data.world.completed)?data.world.completed:[];if(!data.world.unlocked.includes('green'))data.world.unlocked.unshift('green');
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch(e){toast('Uložení se nezdařilo – exportuj zálohu.');return false}}
 function weekKey(date){const d=new Date(date+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function weekRuns(runs){const now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));const key=weekKey(monday.toISOString().slice(0,10));return runs.filter(r=>weekKey(r.date)===key)}
@@ -99,6 +137,29 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function paceSeconds(value){const m=String(value||'').match(/^(\d{1,2}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):Infinity}
 function paceText(seconds){if(!Number.isFinite(seconds))return '—';return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')}
 function monthLabel(key){const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('cs-CZ',{month:'long',year:'numeric'})}
+const areas=[
+ {id:'green',name:'Zelené údolí',icon:'🌿',desc:'Poklidná krajina zelených luk, vesniček a klikatých stezek. Právě zde začíná tvoje dobrodružství.',threshold:0,prev:null,quest:'První výprava',rule:'Uběhni celkem 10 km. Počítají se všechny běhy v deníku.',type:'trvalý',achievement:'První dobrodruh',reward:'Zlatá pečeť Zeleného údolí'},
+ {id:'forest',name:'Temný les',icon:'🌲',desc:'Starý les plný mlhy, zapomenutých cest a tajemných ruin. Jen vytrvalí běžci najdou cestu skrz.',threshold:25,prev:'green',quest:'Tři stezky strážce',rule:'Absolvuj 3 běhy, přičemž každý musí mít alespoň 5 km.',type:'trvalý',achievement:'Strážce lesa',reward:'Zlatá pečeť Temného lesa'},
+ {id:'ice',name:'Ledové hory',icon:'🏔️',desc:'Zasněžené štíty a mrazivé průsmyky prověří tvoji pravidelnost i odhodlání.',threshold:75,prev:'forest',quest:'Zkouška horského měsíce',rule:'Uběhni alespoň 30 km během jednoho kalendářního měsíce.',type:'časově omezený · kalendářní měsíc',achievement:'Pán hor',reward:'Zlatá pečeť Ledových hor'},
+ {id:'desert',name:'Poušť zapomnění',icon:'🏜️',desc:'Nekonečné duny, starobylé chrámy a spalující slunce. Čeká tě zkouška dlouhého běhu.',threshold:150,prev:'ice',quest:'Přechod písečných dun',rule:'Absolvuj jeden běh dlouhý alespoň 10 km.',type:'trvalý',achievement:'Poutník pouště',reward:'Zlatá pečeť Pouště zapomnění'},
+ {id:'dragon',name:'Dračí království',icon:'🐉',desc:'Poslední a nejprestižnější krajina Běhozemi. Nad hradem bdí drak a dovnitř vstoupí jen skutečná legenda.',threshold:300,prev:'desert',quest:'Dračí zkouška vytrvalosti',rule:'Uběhni 100 km během posledních 30 dnů.',type:'časově omezený · posledních 30 dnů',achievement:'Dračí legenda',reward:'Zlatá pečeť Dračího království'}
+];
+let selectedArea='green';
+function totalDistance(){return data.runs.reduce((a,r)=>a+(Number(r.km)||0),0)}
+function areaProgress(a){const runs=data.runs,now=new Date();if(a.id==='green'){const v=totalDistance();return {value:Math.min(v,10),goal:10,unit:'km',done:v>=10,display:v.toFixed(1)+' / 10 km',remaining:Math.max(0,10-v).toFixed(1)+' km'}}
+ if(a.id==='forest'){const count=runs.filter(r=>Number(r.km)>=5).length;return {value:Math.min(count,3),goal:3,unit:'běhy',done:count>=3,display:count+' / 3 běhy',remaining:Math.max(0,3-count)+' běhy'}}
+ if(a.id==='ice'){const months={};for(const r of runs){const key=String(r.date).slice(0,7);months[key]=(months[key]||0)+(Number(r.km)||0)}const best=Math.max(0,...Object.values(months));const key=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');const current=months[key]||0;return {value:Math.min(current,30),goal:30,unit:'km',done:best>=30,display:current.toFixed(1)+' / 30 km tento měsíc',remaining:Math.max(0,30-current).toFixed(1)+' km',period:'Aktuální měsíc: '+monthLabel(key)+(best>=30?' · splněno v některém kalendářním měsíci':'')}}
+ if(a.id==='desert'){const best=Math.max(0,...runs.map(r=>Number(r.km)||0));return {value:Math.min(best,10),goal:10,unit:'km',done:best>=10,display:best.toFixed(1)+' / 10 km v nejdelším běhu',remaining:Math.max(0,10-best).toFixed(1)+' km'}}
+ const start=new Date(now);start.setHours(0,0,0,0);start.setDate(start.getDate()-29);const recent=runs.filter(r=>{const d=new Date(r.date+'T12:00:00');return d>=start&&d<=now}).reduce((a,r)=>a+(Number(r.km)||0),0);return {value:Math.min(recent,100),goal:100,unit:'km',done:recent>=100,display:recent.toFixed(1)+' / 100 km',remaining:Math.max(0,100-recent).toFixed(1)+' km',period:'Klouzavé období: posledních 30 dnů včetně dneška'};
+}
+function areaUnlocked(a){return data.world.unlocked.includes(a.id)||data.world.completed.includes(a.id)}
+function syncWorld(){let changed=false;for(let i=0;i<areas.length;i++){const a=areas[i],prevDone=!a.prev||data.world.completed.includes(a.prev);if(!data.world.unlocked.includes(a.id)&&totalDistance()>=a.threshold&&prevDone){data.world.unlocked.push(a.id);changed=true}if(areaUnlocked(a)){const progress=areaProgress(a);if(progress.done&&!data.world.completed.includes(a.id)){data.world.completed.push(a.id);changed=true}}}if(changed)save()}
+function renderAreaDetail(){const a=areas.find(x=>x.id===selectedArea)||areas[0],unlocked=areaUnlocked(a),done=data.world.completed.includes(a.id),p=areaProgress(a),prev=areas.find(x=>x.id===a.prev);let status=done?'DOKONČENO':unlocked?'ODEMČENO · PROZKOUMÁVÁŠ':'NEOBJEVENO';let note='';if(!unlocked){const kmLeft=Math.max(0,a.threshold-totalDistance());note=`K odemčení potřebuješ celkem ${a.threshold} km (zbývá ${kmLeft.toFixed(1)} km) a dokončit oblast ${prev?prev.name:''}.`;}
+ const progress=unlocked?p.value:0,percent=done?100:unlocked?Math.min(100,progress/p.goal*100):0;
+ $('area-detail').innerHTML=`<div class="area-status ${done?'done':unlocked?'':'locked'}">${done?'✦':unlocked?'⚔':'🔒'} ${status}</div><h2>${a.icon} ${a.name}</h2><div class="area-subtitle">${a.desc}</div><div class="quest"><div class="quest-head"><div><b>⚔️ ${a.quest}</b><br><small>${a.rule}</small></div><b style="color:${done?'var(--green)':'var(--gold)'}">${done?'SPLNĚNO':unlocked?'AKTIVNÍ':'ZAMČENO'}</b></div><div class="bar"><i style="width:${percent}%"></i></div><div class="area-progress"><span>${unlocked?p.display:'Postup se začne počítat po odemčení'}</span><span>${done?'100%':unlocked?Math.round(percent)+'%':'—'}</span></div></div><div class="quest-meta"><b>Typ questu:</b> ${a.type}${p.period?'<br><b>Období:</b> '+p.period:''}${unlocked&&!done?'<br><b>Zbývá:</b> '+p.remaining:''}${note?'<br>'+note:''}</div><div class="area-reward">🏅 Achievement: <b>${a.achievement}</b><br>🎖️ Odměna: <b>${a.reward}</b>${done?'<br><span style="color:var(--gold)">✦ Tato oblast je trvale dokončena.</span>':''}</div>`;
+}
+function renderWorld(){syncWorld();$('world-open').textContent=data.world.unlocked.length+'/5';$('world-done').textContent=data.world.completed.length+'/5';$('world-km').textContent=totalDistance().toFixed(1)+' km';document.querySelectorAll('.map-pin').forEach(btn=>{const id=btn.dataset.area,a=areas.find(x=>x.id===id),unlocked=areaUnlocked(a),done=data.world.completed.includes(id);btn.classList.toggle('locked',!unlocked);btn.classList.toggle('done',done);btn.classList.toggle('active',selectedArea===id);btn.querySelector('.pin-state').textContent=done?'✦ PEČEŤ':unlocked?'ODEMČENO':'🔒';btn.setAttribute('aria-label',a.name+', '+(done?'dokončeno':unlocked?'odemčeno':'neobjeveno'));});document.querySelectorAll('[data-fog]').forEach(f=>f.classList.toggle('hidden',areaUnlocked(areas.find(a=>a.id===f.dataset.fog))));renderAreaDetail()}
+document.querySelector('.world-map').addEventListener('click',e=>{const b=e.target.closest('[data-area]');if(!b)return;selectedArea=b.dataset.area;renderWorld();$('area-detail').scrollIntoView({behavior:'smooth',block:'nearest'})});
 function recordCard(icon,title,value,detail){return `<div class="achievement done"><div class="ico">${icon}</div><small>${title}</small><b style="font-size:20px;margin:5px 0">${value}</b><small>${detail}</small></div>`}
 let calendarMonth=new Date();calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
 function renderCalendar(){
@@ -148,7 +209,7 @@ function render(){
  $('total-km').textContent=km.toFixed(1);$('run-count').textContent=data.runs.length;
  const unlocked=milestones.filter(a=>a.test(data.runs,km));$('unlocked-count').textContent=unlocked.length+'/'+milestones.length;$('ach-progress').textContent=unlocked.length+' / '+milestones.length+' splněno';
  $('achievements').innerHTML=milestones.map(a=>{const done=unlocked.includes(a);return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ SPLNĚNO':'ZAMČENO'}</span><div class="ico">${a.icon}</div><b>${a.name}</b><small>${a.desc}</small></div>`}).join('');
- renderRecords();renderCharts();renderCalendar();
+ renderRecords();renderCharts();renderCalendar();renderWorld();
  $('ranks').innerHTML=ranks.map((r,i)=>{const min=i*10+1,done=level>=min;return `<div class="achievement ${done?'done':''}"><span class="state">${done?'✓ ZÍSKÁNO':'LEVEL '+min}</span><div class="ico">${rankIcons[i]}</div><b>${r}</b><small>Levely ${min}–${i===9?100:min+9}</small></div>`}).join('');
  const wr=weekRuns(data.runs),mr=monthRuns(data.runs),wk=wr.reduce((a,r)=>a+r.km,0),mk=mr.reduce((a,r)=>a+r.km,0);
  const goals=[{name:'Týdenní výprava',desc:'Uběhni 10 km během tohoto týdne.',value:wk,goal:10,unit:'km',icon:'🗓️'},{name:'Měsíční expedice',desc:'Uběhni 30 km během tohoto měsíce.',value:mk,goal:30,unit:'km',icon:'🌕'},{name:'Pravidelný dobrodruh',desc:'Absolvuj 3 běhy během tohoto týdne.',value:wr.length,goal:3,unit:'běhy',icon:'🔥'}];
@@ -159,9 +220,9 @@ function render(){
 $('run-form').addEventListener('submit',e=>{e.preventDefault();const distance=Number($('km').value),date=$('date').value,pace=$('pace').value.trim();if(!Number.isFinite(distance)||distance<=0||!date||!/^([0-9]{1,2}):([0-5][0-9])$/.test(pace)){toast('Zkontroluj zadané údaje.');return}
  const first=!data.runs.some(r=>weekKey(r.date)===weekKey(date));const gained=Math.round(distance*10)+20+(first?10:0);data.runs.push({id:Date.now(),km:distance,date,pace,feeling:$('feeling').value,xp:gained});if(save()){render();$('km').value='';toast('Výprava zaznamenána! +'+gained+' XP ⚔️')}});
 $('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Opravdu smazat tento běh?')){data.runs=data.runs.filter(r=>String(r.id)!==b.dataset.delete);save();render();toast('Běh smazán.')}});
-$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Runner Quest',version:3,runs:data.runs},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runner-quest-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Záloha připravena.')};
-$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.runs)||!obj.runs.every(r=>Number.isFinite(Number(r.km))&&r.date&&r.pace))throw Error('invalid');if(confirm('Import nahradí současnou historii. Pokračovat?')){data={runs:obj.runs.map(r=>({...r,km:Number(r.km),xp:Number(r.xp)||Math.round(Number(r.km)*10)+20}))};save();render();toast('Záloha obnovena.')}}catch{toast('Soubor zálohy není platný.')}e.target.value=''};
-$('reset').onclick=()=>{if(confirm('Opravdu smazat všechny běhy? Doporučujeme nejdřív vytvořit zálohu.')){data={runs:[]};save();render();toast('Deník byl vymazán.')}};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Runner Quest',version:4,runs:data.runs,world:data.world},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='runner-quest-zaloha-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);toast('Záloha připravena.')};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!Array.isArray(obj.runs)||!obj.runs.every(r=>Number.isFinite(Number(r.km))&&r.date&&r.pace))throw Error('invalid');if(confirm('Import nahradí současnou historii. Pokračovat?')){data={runs:obj.runs.map(r=>({...r,km:Number(r.km),xp:Number(r.xp)||Math.round(Number(r.km)*10)+20})),world:{unlocked:['green'],completed:[],...(obj.world||{})}};if(!Array.isArray(data.world.unlocked))data.world.unlocked=['green'];if(!Array.isArray(data.world.completed))data.world.completed=[];if(!data.world.unlocked.includes('green'))data.world.unlocked.unshift('green');save();render();toast('Záloha obnovena.')}}catch{toast('Soubor zálohy není platný.')}e.target.value=''};
+$('reset').onclick=()=>{if(confirm('Opravdu smazat všechny běhy i postup v Běhozemi? Doporučujeme nejdřív vytvořit zálohu.')){data={runs:[],world:{unlocked:['green'],completed:[]}};selectedArea='green';save();render();toast('Deník i Běhozem byly vymazány.')}};
 document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const tab=b.dataset.tab;document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+tab));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo({top:0,behavior:'smooth'});});
 $('date').value=new Date().toISOString().slice(0,10);if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
 </script></body></html>
